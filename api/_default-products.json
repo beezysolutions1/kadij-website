@@ -1,0 +1,152 @@
+{
+ "products": [
+  {
+   "id": "aqua-oval-pendant",
+   "c": "Necklaces",
+   "name": "Aqua Oval Pendant",
+   "price": null,
+   "imgs": [
+    "/img/2686.webp",
+    "/img/2684.webp",
+    "/img/2685.webp",
+    "/img/2687.webp"
+   ],
+   "alt": "Gold necklace with an aqua oval stone",
+   "soldOut": false,
+   "hidden": false
+  },
+  {
+   "id": "milk-white-oval-pendant",
+   "c": "Necklaces",
+   "name": "Milk-White Oval Pendant",
+   "price": null,
+   "imgs": [
+    "/img/2691.webp",
+    "/img/2689.webp",
+    "/img/2690.webp",
+    "/img/2688.webp"
+   ],
+   "alt": "Gold necklace with a milk-white oval stone",
+   "soldOut": false,
+   "hidden": false
+  },
+  {
+   "id": "olive-oval-pendant",
+   "c": "Necklaces",
+   "name": "Olive Oval Pendant",
+   "price": null,
+   "imgs": [
+    "/img/2694.webp",
+    "/img/2692.webp",
+    "/img/2693.webp",
+    "/img/2695.webp"
+   ],
+   "alt": "Gold necklace with an olive green oval stone",
+   "soldOut": false,
+   "hidden": false
+  },
+  {
+   "id": "ruby-red-drop-pendant",
+   "c": "Necklaces",
+   "name": "Ruby-Red Drop Pendant",
+   "price": null,
+   "imgs": [
+    "/img/2717.webp",
+    "/img/2714.webp",
+    "/img/2715.webp",
+    "/img/2716.webp",
+    "/img/2718.webp"
+   ],
+   "alt": "Gold snake chain with a ruby-red round stone",
+   "soldOut": false,
+   "hidden": false
+  },
+  {
+   "id": "blush-pink-pendant",
+   "c": "Necklaces",
+   "name": "Blush Pink Pendant",
+   "price": null,
+   "imgs": [
+    "/img/2763.webp"
+   ],
+   "alt": "Gold beaded chain with a blush pink stone",
+   "soldOut": false,
+   "hidden": false
+  },
+  {
+   "id": "heart-link-crystal-watch",
+   "c": "Watches",
+   "name": "Heart-Link Crystal Watch",
+   "price": null,
+   "imgs": [
+    "/img/2719.webp",
+    "/img/2726.webp",
+    "/img/2722.webp",
+    "/img/2725.webp",
+    "/img/2721.webp",
+    "/img/2720.webp",
+    "/img/2723.webp",
+    "/img/2724.webp",
+    "/img/2727.webp",
+    "/img/2728.webp"
+   ],
+   "alt": "Square gold watch with crystal bezel and heart-shaped links",
+   "soldOut": false,
+   "hidden": false
+  },
+  {
+   "id": "pearl-dial-link-watch",
+   "c": "Watches",
+   "name": "Pearl-Dial Link Watch",
+   "price": null,
+   "imgs": [
+    "/img/2736.webp",
+    "/img/2734.webp"
+   ],
+   "alt": "Gold link-chain watch with a white dial",
+   "soldOut": false,
+   "hidden": false
+  },
+  {
+   "id": "champagne-link-watch",
+   "c": "Watches",
+   "name": "Champagne Link Watch",
+   "price": null,
+   "imgs": [
+    "/img/2732.webp",
+    "/img/2733.webp"
+   ],
+   "alt": "Gold link-chain watch with a champagne dial",
+   "soldOut": false,
+   "hidden": false
+  },
+  {
+   "id": "crystal-wrap-cuff",
+   "c": "Bracelets",
+   "name": "Crystal Wrap Cuff",
+   "price": null,
+   "imgs": [
+    "/img/2746.webp",
+    "/img/2739.webp",
+    "/img/2737.webp"
+   ],
+   "alt": "Gold double-wrap cuff with crystal detail",
+   "soldOut": false,
+   "hidden": false
+  },
+  {
+   "id": "classic-nail-bangle",
+   "c": "Bracelets",
+   "name": "Classic Nail Bangle",
+   "price": null,
+   "imgs": [
+    "/img/2754.webp",
+    "/img/2753.webp",
+    "/img/2741.webp"
+   ],
+   "alt": "Gold nail bangle with crystal-set ends",
+   "soldOut": false,
+   "hidden": false
+  }
+ ]
+}

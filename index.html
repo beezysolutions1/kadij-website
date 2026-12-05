@@ -137,6 +137,10 @@ header.solid .nav .mark img{height:24px}
 .card .k{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--goldd);font-weight:400}
 .card h3{font-size:25px}
 .card h3{min-height:2.1em;display:flex;align-items:center;justify-content:center}
+.card .price{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--goldd);letter-spacing:.02em;margin:-10px 0 -2px}
+.sold{position:absolute;left:12px;top:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--ivory);color:var(--em);pointer-events:none}
+.none{grid-column:1/-1;text-align:center;color:var(--muted,#6b7068);padding:40px 0}
+.pprice{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--goldd);margin-top:-6px}
 .card .buy{display:inline-flex;align-items:center;gap:12px;margin-top:4px;padding:10px 4px 6px;min-height:44px;border:0;border-bottom:1px solid var(--gold);background:none;cursor:pointer;color:var(--em);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .card .buy svg{width:20px;height:9px;transition:translate .3s}
 .card .buy:hover{color:var(--goldd)}
@@ -390,6 +394,7 @@ body.lock{overflow:hidden}
     <div class="pbody">
       <span class="k" id="pcat"></span>
       <h3 id="pname"></h3>
+      <p class="pprice" id="pprice" hidden></p>
       <p>Choose how you'd like to order. We'll reply personally to confirm price, availability and delivery.</p>
       <a class="btn solid" id="pwa" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
       <a class="btn line" id="pig" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Order on Instagram</a>
@@ -507,7 +512,8 @@ body.lock{overflow:hidden}
   const WA = '919074205914';
   const IG_DM = 'https://ig.me/m/kadij.in';
 
-  const items = [
+  // Built-in list, used until the live list from kadij.in/admin loads (or if it can't load).
+  let items = [
     {c:'Necklaces', name:'Aqua Oval Pendant', imgs:['2686','2684','2685','2687'], alt:'Gold necklace with an aqua oval stone'},
     {c:'Necklaces', name:'Milk-White Oval Pendant', imgs:['2691','2689','2690','2688'], alt:'Gold necklace with a milk-white oval stone'},
     {c:'Necklaces', name:'Olive Oval Pendant', imgs:['2694','2692','2693','2695'], alt:'Gold necklace with an olive green oval stone'},
@@ -518,8 +524,9 @@ body.lock{overflow:hidden}
     {c:'Watches', name:'Champagne Link Watch', imgs:['2732','2733'], alt:'Gold link-chain watch with a champagne dial'},
     {c:'Bracelets', name:'Crystal Wrap Cuff', imgs:['2746','2739','2737'], alt:'Gold double-wrap cuff with crystal detail'},
     {c:'Bracelets', name:'Classic Nail Bangle', imgs:['2754','2753','2741'], alt:'Gold nail bangle with crystal-set ends'}
-  ];
-  const cats = ['All', 'Necklaces', 'Watches', 'Bracelets'];
+  ].map(p => ({...p, imgs: p.imgs.map(id => 'img/' + id + '.webp'), price: null}));
+  let cats = ['All', 'Necklaces', 'Watches', 'Bracelets'];
+  const money = n => '₹' + Number(n).toLocaleString('en-IN');
 
   // WhatsApp opens a chat with the message typed in; until a number is set it falls back to Instagram DM.
   const waLink = msg => WA ? 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) : IG_DM;
@@ -540,15 +547,17 @@ body.lock{overflow:hidden}
       const n = p.imgs.length;
       return '<article class="card"><div class="slider">' +
         '<div class="track" tabindex="0" aria-label="' + esc(p.name) + ' photos">' +
-        p.imgs.map((id, i) => '<img src="img/' + id + '.webp" alt="' + esc(p.alt) + (n > 1 ? ', photo ' + (i + 1) + ' of ' + n : '') + '" loading="lazy" draggable="false">').join('') +
+        p.imgs.map((u, i) => '<img src="' + esc(u) + '" alt="' + esc(p.alt || p.name) + (n > 1 ? ', photo ' + (i + 1) + ' of ' + n : '') + '" loading="lazy" draggable="false">').join('') +
         '</div>' +
         (n > 1 ? '<button class="arw p" aria-label="Previous photo" disabled>' + chev('M10 3 5 8l5 5') + '</button>' +
           '<button class="arw n" aria-label="Next photo">' + chev('M6 3l5 5-5 5') + '</button>' +
           '<span class="cnt">1 / ' + n + '</span>' +
           '<div class="dots">' + p.imgs.map((_, i) => '<i' + (i ? '' : ' class="on"') + '></i>').join('') + '</div>' : '') +
+        (p.soldOut ? '<span class="sold">Sold out</span>' : '') +
         '</div><span class="k">' + esc(p.c) + '</span><h3>' + esc(p.name) + '</h3>' +
-        '<button class="buy" data-n="' + esc(p.name) + '">Order this piece<svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h21M17 1l4 4-4 4"/></svg></button></article>';
-    }).join('');
+        (p.price != null ? '<p class="price">' + money(p.price) + '</p>' : '') +
+        '<button class="buy" data-n="' + esc(p.name) + '">' + (p.soldOut ? 'Ask about it' : 'Order this piece') + '<svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h21M17 1l4 4-4 4"/></svg></button></article>';
+    }).join('') || '<p class="none">New pieces are on their way. Message us on WhatsApp to ask what\'s available.</p>';
     for (const sl of grid.querySelectorAll('.slider')) {
       const tr = sl.querySelector('.track'), n = tr.children.length;
       if (n < 2) continue;
@@ -567,6 +576,17 @@ body.lock{overflow:hidden}
     cur = b.dataset.go; render(); document.getElementById('collection').scrollIntoView();
   });
   render();
+
+  // live list managed at kadij.in/admin
+  fetch('/api/products').then(r => r.ok ? r.json() : null).then(d => {
+    const list = (d && Array.isArray(d.products) ? d.products : []).filter(p => !p.hidden && p.imgs && p.imgs.length);
+    if (!list.length) return;
+    items = list;
+    const order = ['Necklaces', 'Watches', 'Bracelets'], have = [...new Set(list.map(p => p.c))];
+    cats = ['All', ...order.filter(c => have.includes(c)), ...have.filter(c => !order.includes(c))];
+    if (!cats.includes(cur)) cur = 'All';
+    render();
+  }).catch(() => {});
 
 
   // hero slideshow: crossfade with slow zoom, gold progress bars
@@ -611,10 +631,13 @@ body.lock{overflow:hidden}
     const open = name => {
       const p = items.find(x => x.name === name); if (!p) return;
       last = document.activeElement;
-      pimg.src = 'img/' + p.imgs[0] + '.webp'; pimg.alt = p.alt;
+      pimg.src = p.imgs[0]; pimg.alt = p.alt || p.name;
       document.getElementById('pcat').textContent = p.c;
       document.getElementById('pname').textContent = p.name;
-      pwa.href = waLink('Hello KADIJ, I\'d like to order the ' + p.name + '.');
+      const pp = document.getElementById('pprice');
+      pp.textContent = p.soldOut ? 'Sold out' + (p.price != null ? ' · ' + money(p.price) : '') : (p.price != null ? money(p.price) : '');
+      pp.hidden = !pp.textContent;
+      pwa.href = waLink(p.soldOut ? 'Hello KADIJ, is the ' + p.name + ' coming back in stock?' : 'Hello KADIJ, I\'d like to order the ' + p.name + (p.price != null ? ' (' + money(p.price) + ')' : '') + '.');
       pig.href = IG_DM;
       ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); lockPage(true);
       document.getElementById('px').focus();

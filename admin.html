@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>KADIJ | Website admin</title>
+<meta name="theme-color" content="#082d1c">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--em:#082d1c;--deep:#04200f;--gold:#d4ab5b;--goldd:#a98236;--ivory:#f7f2e8;--sand:#ede4d3;--line:#ddd2bd;--ink:#1d2a22;--muted:#6b7068;--red:#a63a2b}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Jost,system-ui,sans-serif;font-weight:400;font-size:16px;color:var(--ink);background:var(--ivory);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--em)}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--em);background:var(--em);color:var(--ivory);cursor:pointer;font-size:14px;letter-spacing:.06em;text-decoration:none}
+.btn.line{background:transparent;color:var(--em)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.btn.danger{background:transparent;border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13px}
+/* sign in */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--em)}
+.lbox{width:100%;max-width:380px;background:var(--ivory);border-radius:18px;padding:34px 28px;text-align:center}
+.lbox img{width:150px;margin:0 auto 6px;display:block;filter:brightness(.8) saturate(1.2)}
+.lbox h1{font-size:26px;margin-bottom:20px}
+.lbox form{display:grid;gap:12px;text-align:left}
+label{font-size:13px;letter-spacing:.04em;color:var(--muted);display:grid;gap:6px}
+input[type=text],input[type=email],input[type=password],input[type=number],select{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.msg{font-size:14px;color:var(--red);min-height:1.2em}
+.msg.ok{color:var(--em)}
+.link{background:none;border:0;color:var(--goldd);text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 0}
+/* app */
+header{position:sticky;top:0;z-index:5;background:var(--em);color:var(--ivory);display:flex;align-items:center;gap:12px;padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top))}
+header img{height:26px}
+header .who{margin-left:auto;font-size:12px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
+header .btn{min-height:34px;padding:0 14px;font-size:12px;border-color:rgba(247,242,232,.5);background:transparent;color:var(--ivory)}
+main{max-width:980px;margin:0 auto;padding:22px 16px 120px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px}
+.top h1{font-size:34px;line-height:1}
+.top p{color:var(--muted);font-size:14px;margin-top:6px}
+.top a{color:var(--goldd)}
+.list{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.row img,.row .noimg{width:76px;height:95px;object-fit:cover;border-radius:9px;background:var(--sand)}
+.row .noimg{display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center}
+.row h3{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:500;color:var(--em);line-height:1.15}
+.row .meta{font-size:13px;color:var(--muted);margin-top:3px}
+.row .price{font-size:15px;color:var(--ink);margin-top:4px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:6px 6px 0 0;background:var(--sand);color:var(--goldd)}
+.tag.off{background:#eee;color:#777}
+.tag.sold{background:#f6e4df;color:var(--red)}
+.ctl{display:flex;flex-direction:column;gap:6px;align-items:end}
+.mv{display:flex;gap:6px}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--em)}
+.ib:disabled{opacity:.3;cursor:default}
+.ib svg{width:16px;height:16px}
+.empty{padding:40px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}
+/* editor */
+#ed{position:fixed;inset:0;z-index:20;background:rgba(4,32,15,.55);display:flex;justify-content:center;align-items:flex-end}
+@media(min-width:700px){#ed{align-items:center;padding:20px}}
+.sheet{background:var(--ivory);width:100%;max-width:640px;max-height:100%;overflow:auto;border-radius:20px 20px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.sheet{border-radius:20px;max-height:92vh}}
+.sheet h2{font-size:28px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.sheet form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rupee{position:relative}.rupee span{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--muted)}.rupee input{padding-left:30px}
+.hint{font-size:12.5px;color:var(--muted)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.ph{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--sand);border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .cover{position:absolute;left:6px;top:6px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--em);color:var(--ivory);padding:2px 7px;border-radius:999px}
+.ph .pb{position:absolute;bottom:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;color:var(--em);font-size:16px;line-height:1}
+.ph .pb.del{right:6px;color:var(--red)}
+.ph .pb.first{left:6px}
+.ph.busy{display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.add{aspect-ratio:4/5;border:1.5px dashed var(--goldd);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--goldd);cursor:pointer;font-size:13px;padding:8px;background:#fff}
+.add input{display:none}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink)}
+.tg small{display:block;color:var(--muted);font-size:12.5px}
+.tg input{width:22px;height:22px;accent-color:var(--em)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:6px}
+.acts .r{display:flex;gap:10px;margin-left:auto}
+.x{background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:var(--muted);padding:0 6px}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50% 0;z-index:40;background:var(--deep);color:var(--ivory);padding:12px 20px;border-radius:999px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+#toast.err{background:var(--red)}
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+  <div class="lbox">
+    <img src="logo-gold.png" alt="KADIJ">
+    <h1>Website admin</h1>
+    <form id="lf">
+      <label>Email<input type="email" id="le" autocomplete="username" required></label>
+      <label>Password<input type="password" id="lp" autocomplete="current-password" required></label>
+      <p class="msg" id="lm" role="alert"></p>
+      <button class="btn" id="lb">Sign in</button>
+      <button type="button" class="link" id="forgot">Forgot password?</button>
+    </form>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <img src="logo-gold.png" alt="KADIJ">
+    <span class="who" id="who"></span>
+    <button class="btn" id="out">Sign out</button>
+  </header>
+  <main>
+    <div class="top">
+      <div>
+        <h1>Your pieces</h1>
+        <p>Changes go live on <a href="/" target="_blank" rel="noopener">kadij.in</a> within a minute of saving.</p>
+      </div>
+      <button class="btn gold" id="new">+ Add a piece</button>
+    </div>
+    <div class="list" id="list"><div class="empty">Loading…</div></div>
+  </main>
+</div>
+
+<div id="ed" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="edh">
+    <h2><span id="edh">Edit piece</span><button class="x" type="button" id="edx" aria-label="Close">&times;</button></h2>
+    <form id="ef">
+      <label>Name<input type="text" id="fn" maxlength="80" required placeholder="e.g. Aqua Oval Pendant"></label>
+      <div class="two">
+        <label>Category<input type="text" id="fc" list="cats" maxlength="40" required placeholder="Necklaces"></label>
+        <label>Price<div class="rupee"><span>₹</span><input type="number" id="fp" inputmode="numeric" min="0" step="1" placeholder="Leave blank to hide"></div></label>
+      </div>
+      <datalist id="cats"></datalist>
+      <div>
+        <label style="margin-bottom:8px">Photos</label>
+        <div class="photos" id="photos"></div>
+        <p class="hint" style="margin-top:8px">The first photo is the cover. Tap ★ to make a photo the cover. Photos are resized automatically.</p>
+      </div>
+      <label>Short description <span class="hint">(optional, helps Google and screen readers)</span><input type="text" id="fa" maxlength="160" placeholder="e.g. Gold necklace with an aqua oval stone"></label>
+      <label class="tg"><span>Show on website<small>Turn off to hide this piece without deleting it.</small></span><input type="checkbox" id="fv"></label>
+      <label class="tg"><span>Sold out<small>The piece stays on the website marked "Sold out".</small></span><input type="checkbox" id="fs"></label>
+      <p class="msg" id="em" role="alert"></p>
+      <div class="acts">
+        <button type="button" class="btn danger" id="fdel">Delete</button>
+        <div class="r">
+          <button type="button" class="btn line" id="fcancel">Cancel</button>
+          <button class="btn" id="fsave">Save</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" hidden role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+{
+  firebase.initializeApp(window.KADIJ_FIREBASE);
+  const auth = firebase.auth();
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = n => '₹' + Number(n).toLocaleString('en-IN');
+  let products = [], base = null, editing = null, draft = null, uploading = 0;
+
+  // ---------- helpers ----------
+  let tt;
+  const toast = (msg, err) => { const t = $('toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, err ? 6000 : 3000); };
+  const api = async (path, opts = {}) => {
+    const token = await auth.currentUser.getIdToken();
+    const r = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), authorization: 'Bearer ' + token } });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(data.error || 'Something went wrong (' + r.status + ')'), { status: r.status, conflict: data.conflict });
+    return data;
+  };
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+
+  // ---------- sign in ----------
+  const loginMsg = (m, ok) => { $('lm').textContent = m; $('lm').className = 'msg' + (ok ? ' ok' : ''); };
+  $('lf').addEventListener('submit', async e => {
+    e.preventDefault(); loginMsg(''); $('lb').disabled = true;
+    try { await auth.signInWithEmailAndPassword($('le').value.trim(), $('lp').value); }
+    catch (err) { loginMsg(/invalid|wrong|not-found|credential/.test(err.code) ? 'Email or password is not right.' : (err.code === 'auth/too-many-requests' ? 'Too many tries. Please wait a few minutes.' : 'Could not sign in. Check your internet and try again.')); }
+    $('lb').disabled = false;
+  });
+  $('forgot').addEventListener('click', async () => {
+    const em = $('le').value.trim();
+    if (!em) { loginMsg('Type your email above first, then tap "Forgot password?".'); $('le').focus(); return; }
+    try { await auth.sendPasswordResetEmail(em); loginMsg('A reset link has been sent to ' + em + '.', true); }
+    catch { loginMsg('Could not send the reset email. Check the address.'); }
+  });
+  $('out').addEventListener('click', () => auth.signOut());
+
+  auth.onAuthStateChanged(async u => {
+    $('login').hidden = !!u; $('app').hidden = !u;
+    if (!u) { $('lp').value = ''; return; }
+    $('who').textContent = u.email;
+    await load();
+  });
+
+  // ---------- list ----------
+  async function load() {
+    try {
+      const r = await fetch('/api/products?fresh=1', { cache: 'no-store' });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error);
+      products = d.products || []; base = d.updatedAt || null;
+      render();
+    } catch { $('list').innerHTML = '<div class="empty">Could not load the pieces. Check your internet and reload the page.</div>'; }
+  }
+  const up = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10l5-5 5 5"/></svg>';
+  const dn = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg>';
+  function render() {
+    $('cats').innerHTML = [...new Set(['Necklaces', 'Watches', 'Bracelets', ...products.map(p => p.c)])].map(c => '<option value="' + esc(c) + '">').join('');
+    if (!products.length) { $('list').innerHTML = '<div class="empty">No pieces yet. Tap "+ Add a piece" to add the first one.</div>'; return; }
+    $('list').innerHTML = products.map((p, i) =>
+      '<div class="row">' +
+        (p.imgs[0] ? '<img src="' + esc(p.imgs[0]) + '" alt="" loading="lazy">' : '<div class="noimg">No photo</div>') +
+        '<div><h3>' + esc(p.name) + '</h3><div class="meta">' + esc(p.c) + ' · ' + p.imgs.length + ' photo' + (p.imgs.length === 1 ? '' : 's') + '</div>' +
+          '<div class="price">' + (p.price != null ? money(p.price) : '<span class="meta">No price shown</span>') + '</div>' +
+          (p.hidden ? '<span class="tag off">Hidden</span>' : '') + (p.soldOut ? '<span class="tag sold">Sold out</span>' : '') + '</div>' +
+        '<div class="ctl"><button class="btn sm line" data-edit="' + i + '">Edit</button>' +
+          '<div class="mv"><button class="ib" data-mv="' + i + ',-1" aria-label="Move up"' + (i ? '' : ' disabled') + '>' + up + '</button>' +
+          '<button class="ib" data-mv="' + i + ',1" aria-label="Move down"' + (i < products.length - 1 ? '' : ' disabled') + '>' + dn + '</button></div></div>' +
+      '</div>').join('');
+  }
+  $('list').addEventListener('click', async e => {
+    const ed = e.target.closest('[data-edit]'); if (ed) return openEd(+ed.dataset.edit);
+    const mv = e.target.closest('[data-mv]'); if (!mv || mv.disabled) return;
+    const [i, d] = mv.dataset.mv.split(',').map(Number), j = i + d;
+    const next = products.slice(); [next[i], next[j]] = [next[j], next[i]];
+    await save(next, 'Order saved');
+  });
+  $('new').addEventListener('click', () => openEd(-1));
+
+  async function save(next, okMsg) {
+    try {
+      const d = await api('/api/save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ products: next, base }) });
+      products = d.products; base = d.updatedAt; render(); toast(okMsg + ' · live within a minute');
+      return true;
+    } catch (err) {
+      toast(err.message, true);
+      if (err.conflict) await load();
+      return false;
+    }
+  }
+
+  // ---------- editor ----------
+  function openEd(i) {
+    editing = i;
+    const p = i >= 0 ? products[i] : { id: '', c: '', name: '', price: null, imgs: [], alt: '', soldOut: false, hidden: false };
+    draft = { ...p, imgs: p.imgs.slice() };
+    $('edh').textContent = i >= 0 ? 'Edit piece' : 'New piece';
+    $('fn').value = p.name; $('fc').value = p.c; $('fp').value = p.price ?? ''; $('fa').value = p.alt;
+    $('fv').checked = !p.hidden; $('fs').checked = !!p.soldOut; $('em').textContent = '';
+    $('fdel').hidden = i < 0;
+    drawPhotos();
+    $('ed').hidden = false; document.body.style.overflow = 'hidden';
+    if (i < 0) $('fn').focus();
+  }
+  const closeEd = () => {
+    if (uploading && !confirm('Photos are still uploading. Close anyway?')) return;
+    $('ed').hidden = true; document.body.style.overflow = ''; editing = draft = null;
+  };
+  $('edx').addEventListener('click', closeEd); $('fcancel').addEventListener('click', closeEd);
+  $('ed').addEventListener('click', e => { if (e.target === $('ed')) closeEd(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ed').hidden) closeEd(); });
+
+  function drawPhotos() {
+    $('photos').innerHTML = draft.imgs.map((u, k) =>
+      '<div class="ph"><img src="' + esc(u) + '" alt="">' + (k ? '<button type="button" class="pb first" data-first="' + k + '" aria-label="Make cover photo">★</button>' : '<span class="cover">Cover</span>') +
+      '<button type="button" class="pb del" data-del="' + k + '" aria-label="Remove photo">&times;</button></div>').join('') +
+      Array.from({ length: uploading }, () => '<div class="ph busy">Uploading…</div>').join('') +
+      '<label class="add">+ Add photos<input type="file" id="fi" accept="image/*" multiple></label>';
+    $('fi').addEventListener('change', e => addFiles([...e.target.files]));
+  }
+  $('photos').addEventListener('click', e => {
+    const d = e.target.closest('[data-del]'), f = e.target.closest('[data-first]');
+    if (d) { draft.imgs.splice(+d.dataset.del, 1); drawPhotos(); }
+    if (f) { const [u] = draft.imgs.splice(+f.dataset.first, 1); draft.imgs.unshift(u); drawPhotos(); }
+  });
+
+  // shrink each photo in the browser (max 1600px) so uploads are quick and the site stays fast
+  async function shrink(file) {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
+    let src = bmp;
+    if (!src) { src = new Image(); src.src = URL.createObjectURL(file); await src.decode(); }
+    const w0 = src.width, h0 = src.height, s = Math.min(1, 1600 / Math.max(w0, h0));
+    const c = document.createElement('canvas'); c.width = Math.round(w0 * s); c.height = Math.round(h0 * s);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.82));
+    if (blob && blob.type === 'image/webp') return blob;
+    return new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+  }
+  async function addFiles(files) {
+    files = files.filter(f => f.type.startsWith('image/'));
+    if (!files.length) return;
+    const d = draft;
+    uploading += files.length; drawPhotos();
+    await Promise.all(files.map(async f => {
+      try {
+        const blob = await shrink(f);
+        const r = await api('/api/upload', { method: 'POST', headers: { 'content-type': blob.type }, body: blob });
+        d.imgs.push(r.url);
+      } catch (err) { toast('A photo could not be uploaded: ' + err.message, true); }
+      uploading--; if (draft === d) drawPhotos();
+    }));
+  }
+
+  $('ef').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (uploading) { $('em').textContent = 'Please wait for the photos to finish uploading.'; return; }
+    const name = $('fn').value.trim(), c = $('fc').value.trim(), pr = $('fp').value.trim();
+    if (!draft.imgs.length) { $('em').textContent = 'Add at least one photo.'; return; }
+    const p = { ...draft, name, c, price: pr === '' ? null : Math.round(+pr), alt: $('fa').value.trim(), hidden: !$('fv').checked, soldOut: $('fs').checked };
+    if (!p.id) { p.id = slug(name) || 'piece'; while (products.some(x => x.id === p.id)) p.id += '-' + Math.random().toString(36).slice(2, 5); }
+    const next = products.slice();
+    if (editing >= 0) next[editing] = p; else next.unshift(p);
+    $('fsave').disabled = true;
+    if (await save(next, editing >= 0 ? 'Saved' : 'Piece added')) { $('ed').hidden = true; document.body.style.overflow = ''; editing = draft = null; }
+    $('fsave').disabled = false;
+  });
+  $('fdel').addEventListener('click', async () => {
+    if (!confirm('Delete "' + products[editing].name + '" from the website? This cannot be undone.')) return;
+    const next = products.filter((_, k) => k !== editing);
+    if (await save(next, 'Piece deleted')) { $('ed').hidden = true; document.body.style.overflow = ''; editing = draft = null; }
+  });
+}
+</script>
+</body>
+</html>
