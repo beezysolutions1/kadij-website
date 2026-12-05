@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KADIJ</title>
+<meta name="description" content="KADIJ: curated jewellery, fashion and luxury. For you, or someone you love.">
+<link rel="icon" href="logo-gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  hushed luxury: a high-jewellery maison, generous air, fine gold detail
+   IDEA   a jewellery box: emerald velvet lining, gold-leaf edges, pieces set in arched niches
+   PICTURE a large arched photograph with an offset gold arch and a round inset, like a display case
+   COLOUR emerald #082d1c and gold #d4ab5b from the brand guide, ivory #f6f1e7, ink #14231b
+   TYPE   the KADIJ logo, Cormorant Garamond light for display, Jost light for text
+   LAYOUT logo left, links right; hero text left, full-bleed photograph right; phone: photo, title, buttons */
+:root{color-scheme:light;--em:#082d1c;--em2:#0c3723;--deep:#04200f;--gold:#d4ab5b;--gold2:#e8cd92;--goldd:#a98236;--ivory:#f7f2e8;--sand:#ede4d3;--ink:#14231b;--muted:#5f6b62;--line:color-mix(in srgb,var(--gold) 50%,transparent)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(72px,10vw,140px);padding-inline:max(5vw,18px)}
+.dark{background:var(--em);color:var(--ivory)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;line-height:1.04;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(48px,6.6vw,92px)}
+h2{font-size:clamp(38px,4.6vw,60px)}
+h3{font-size:26px;font-weight:400}
+em{font-style:italic;color:var(--goldd)}
+.dark em,.hero em{color:var(--gold2)}
+p{margin:0}
+.lede{font-size:18px;max-width:32em;color:color-mix(in srgb,currentColor 80%,transparent)}
+.over{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--goldd);font-weight:400}
+.dark .over,.hero .over{color:var(--gold2)}
+.center{text-align:center;display:grid;justify-items:center}
+.orn{display:flex;align-items:center;gap:14px;color:var(--gold);margin-bottom:22px}
+.orn span{width:48px;height:1px;background:currentColor;opacity:.7}
+.orn svg{width:9px;height:9px}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;padding-inline:max(5vw,18px);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid,header.menu{background:color-mix(in srgb,var(--em) 96%,transparent);backdrop-filter:blur(10px);border-color:color-mix(in srgb,var(--gold) 22%,transparent)}
+.nav{display:flex;justify-content:space-between;gap:24px;align-items:center;min-height:84px;transition:min-height .4s}
+header.solid .nav{min-height:68px}
+.nav .side{display:flex;gap:34px;align-items:center}
+.nav .side.r{justify-content:flex-end}
+.nav a.l{color:var(--ivory);text-decoration:none;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.85;padding-block:8px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .4s,opacity .3s}
+.nav a.l:hover{opacity:1;background-size:100% 1px}
+.nav .mark img{height:30px;width:auto;transition:height .4s}
+header.solid .nav .mark img{height:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;font:400 12.5px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);background:none;cursor:pointer;transition:background .35s,color .35s,border-color .35s}
+.btn.solid{background:var(--gold);color:var(--em)}
+.btn.solid:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn.ghost{color:var(--gold2)}
+.btn.ghost:hover{background:var(--gold);color:var(--em)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,.track:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.btn svg{width:16px;height:16px;flex:none}
+.nav .btn{min-height:42px;padding:0 20px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100svh,960px);background:radial-gradient(120% 90% at 100% 50%,#0f4029 0%,var(--em) 50%,var(--deep) 100%);color:var(--ivory)}
+.htext{align-self:center;padding:calc(84px + 40px) clamp(24px,4vw,64px) 72px max(5vw,18px,calc((100vw - 1240px)/2))}
+.hero h1{margin-top:22px}
+.hero .lede{margin-top:26px}
+.hpic{position:relative;margin:0;overflow:hidden;min-height:100%}
+.hpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:0;transform:scale(1.1);transition:opacity 1.8s ease,transform 8s cubic-bezier(.2,.6,.2,1)}
+.hpic img.on{opacity:1;transform:scale(1)}
+.hbar{position:absolute;z-index:2;right:max(5vw,18px);bottom:32px;display:flex;gap:10px}
+.hbar button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;align-items:center}
+.hbar i{display:block;height:2px;background:rgba(247,242,232,.35);position:relative;overflow:hidden}
+.hbar i::after{content:"";position:absolute;inset:0;background:var(--gold2);transform:scaleX(0);transform-origin:left}
+.hbar button.on i::after{animation:fill var(--dur,6s) linear forwards}
+.hbar button.done i::after{transform:scaleX(1)}
+@keyframes fill{to{transform:scaleX(1)}}
+.hpic::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,45,28,.55),transparent 22%),linear-gradient(180deg,rgba(4,32,15,.8),transparent 26%,transparent 80%,rgba(4,32,15,.5))}
+.acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+/* ticker */
+.ticker{background:var(--deep);color:var(--gold2);overflow:hidden;border-block:1px solid color-mix(in srgb,var(--gold) 25%,transparent);padding:18px 0}
+.ticker .t{display:flex;width:max-content;animation:tick 48s linear infinite}
+.ticker span{font:italic 300 24px/1 "Cormorant Garamond",serif;white-space:nowrap;display:flex;align-items:center;gap:40px;padding-right:40px}
+.ticker svg{width:8px;height:8px;color:var(--gold)}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:56px}
+.cat{position:relative;display:block;border:0;padding:0;cursor:pointer;overflow:hidden;background:var(--sand);color:#fff;text-align:center}
+.cat img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.cat:hover img{transform:scale(1.05)}
+.cat::after{content:"";position:absolute;inset:14px;border:1px solid transparent;transition:border-color .5s}
+.cat:hover::after{border-color:rgba(232,205,146,.8)}
+.cat span{position:absolute;inset:auto 0 0;padding:90px 18px 30px;background:linear-gradient(transparent,rgba(4,32,15,.85));display:grid;gap:8px;justify-items:center}
+.cat b{font:300 clamp(30px,3.2vw,40px)/1 "Cormorant Garamond",serif}
+.cat small{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.duo{position:relative;padding:0 18% 14% 0}
+.duo .a{width:100%;aspect-ratio:4/5;object-fit:cover}
+.duo .b{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:3/4;object-fit:cover;border:10px solid var(--ivory);box-shadow:0 24px 50px -24px rgba(8,45,28,.45)}
+.story h2{margin:20px 0 26px}
+.story p+p{margin-top:16px}
+.story .lede{color:var(--muted)}
+.tlink{display:inline-flex;align-items:center;gap:12px;margin-top:34px;min-height:40px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--em);padding-bottom:6px;border-bottom:1px solid var(--gold)}
+.tlink svg{width:22px;height:10px;transition:translate .3s}
+.tlink:hover svg{translate:6px 0}
+/* collection */
+#collection{background:var(--sand)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px;margin:34px 0 56px}
+.tab{border:0;background:none;padding:10px 2px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:1px solid transparent;min-height:44px}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed=true]{color:var(--em);border-color:var(--gold)}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:56px 28px}
+.card{flex:0 0 calc((100% - 84px)/4);display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.slider{position:relative;overflow:hidden;background:#e4d9c4;width:100%;margin-bottom:12px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
+.arw{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:0;background:rgba(247,242,232,.92);color:var(--em);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .3s}
+.arw svg{width:15px;height:15px}
+.arw.p{left:12px}.arw.n{right:12px}
+.slider:hover .arw,.arw:focus-visible{opacity:1}
+.arw[disabled]{opacity:0!important;pointer-events:none}
+.dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 2px rgba(0,0,0,.3);transition:width .3s,background .3s}
+.dots i.on{width:16px;border-radius:3px;background:#fff}
+.cnt{position:absolute;top:12px;right:12px;font-size:12px;letter-spacing:.08em;padding:3px 10px;border-radius:999px;background:rgba(8,45,28,.7);color:var(--ivory);pointer-events:none}
+.card .k{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--goldd);font-weight:400}
+.card h3{font-size:25px}
+.card h3{min-height:2.1em;display:flex;align-items:center;justify-content:center}
+.card .buy{display:inline-flex;align-items:center;gap:12px;margin-top:4px;padding:10px 4px 6px;min-height:44px;border:0;border-bottom:1px solid var(--gold);background:none;cursor:pointer;color:var(--em);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.card .buy svg{width:20px;height:9px;transition:translate .3s}
+.card .buy:hover{color:var(--goldd)}
+.card .buy:hover svg{translate:5px 0}
+/* order panel */
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:rgba(4,32,15,.6);backdrop-filter:blur(6px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
+.ov.open{opacity:1;visibility:visible;pointer-events:auto}
+.panel{position:relative;width:min(100%,760px);max-height:calc(100svh - 36px);overflow:auto;background:var(--ivory);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);transform:translateY(16px);transition:transform .45s cubic-bezier(.2,.7,.2,1);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.ov.open .panel{transform:none}
+.panel img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.pbody{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.pbody h3{font-size:clamp(28px,3vw,36px);font-weight:300}
+.pbody .k{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--goldd)}
+.pbody p{color:var(--muted);font-size:15.5px}
+.pbody .btn{width:100%}
+.pbody .btn.solid{margin-top:10px}
+.pbody .btn.line{color:var(--em);border-color:color-mix(in srgb,var(--em) 35%,transparent)}
+.pbody .btn.line:hover{background:var(--em);color:var(--ivory);border-color:var(--em)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(247,242,232,.9);color:var(--em);cursor:pointer;font-size:24px;line-height:1;display:grid;place-items:center;z-index:2}
+@media(max-width:600px){.panel{grid-template-columns:minmax(0,1fr)}.panel img{height:240px;min-height:0}}
+.note{margin-top:64px;font-size:14px;color:var(--muted);text-align:center}
+@media(hover:none){.arw{display:none}}
+/* gifting */
+.gift{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,7vw,110px);align-items:center}
+.frame{position:relative;margin:0;justify-self:center;width:min(100%,440px);box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.frame::after{content:"";position:absolute;inset:16px;border:1px solid rgba(232,205,146,.75);pointer-events:none}
+.gift h2{margin:20px 0 24px}
+.gift ul{list-style:none;padding:0;margin:34px 0 0}
+.gift li{padding:18px 0;border-top:1px solid color-mix(in srgb,var(--gold) 28%,transparent)}
+.gift li:last-child{border-bottom:1px solid color-mix(in srgb,var(--gold) 28%,transparent)}
+.gift li b{display:block;font:400 22px/1.3 "Cormorant Garamond",serif;color:var(--gold2);margin-bottom:2px}
+.gift li span{opacity:.82}
+/* order */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:64px;text-align:center}
+.step .ic{width:76px;height:76px;margin:0 auto 24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--goldd);position:relative}
+.step .ic::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 25%,transparent)}
+.step .ic svg{width:30px;height:30px}
+.step h3{margin-bottom:12px}
+.step p{color:var(--muted);max-width:22em;margin-inline:auto}
+/* contact */
+.contact{background:radial-gradient(90% 120% at 50% 0%,#0f4029,var(--em) 60%)}
+.contact .biglogo{width:clamp(220px,34vw,400px);height:auto;margin-block:10px 30px}
+.contact .acts{justify-content:center;margin-top:36px}
+.waline{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:44px;color:var(--ivory);opacity:.85;text-decoration:none;font-size:16px;border-bottom:1px solid transparent}
+.waline:hover{opacity:1;color:var(--gold2);border-color:var(--line)}
+.waline svg{width:18px;height:18px;color:var(--gold2)}
+.contact .follow{margin-top:20px;display:inline-flex;align-items:center;min-height:44px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px}
+footer{background:var(--deep);color:color-mix(in srgb,var(--ivory) 72%,transparent);padding:64px max(5vw,18px) 28px;font-size:15px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid color-mix(in srgb,var(--gold) 20%,transparent)}
+.fcols img{height:28px;width:auto;margin-bottom:18px}
+.fcols h4{margin:0 0 14px;font:400 12px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.fcols ul a{display:inline-flex;align-items:center;min-height:36px}
+.fbase a{display:inline-block;padding:8px 0}
+.fcols li a{display:inline-flex;align-items:center;gap:10px}
+.fcols li svg{width:16px;height:16px;color:var(--gold);flex:none}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold2)}
+.fbase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:13px;opacity:.75}
+/* terms */
+.tc{position:fixed;inset:0;z-index:60;background:var(--ivory);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.tc.open{opacity:1;visibility:visible}
+.tcbar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,18px);background:var(--em)}
+.tcbar img{height:24px;width:auto}
+.tcx{min-height:44px;padding:0 18px;border:1px solid var(--gold);background:none;color:var(--gold2);cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.tcx span{font-size:20px;letter-spacing:0}
+.tcx:hover{background:var(--gold);color:var(--em)}
+.tcbody{max-width:760px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,18px) 96px}
+.tcbody h2{margin:14px 0 18px}
+.tcbody .tclede{font-size:18px;color:var(--muted)}
+.tcnav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.tcnav a{font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--em)}
+.tcnav a:hover{background:var(--em);color:var(--ivory);border-color:var(--em)}
+.tcbody h3{font-size:28px;margin:44px 0 12px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);scroll-margin-top:84px}
+.tcbody p,.tcbody li{color:#36443b}
+.tcbody ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.tcbody li::marker{color:var(--gold)}
+.tcbody b{font-weight:500;color:var(--ink)}
+.tcbody a{color:var(--em);text-decoration-color:var(--gold);text-underline-offset:3px}
+.must{display:flex;gap:16px;align-items:flex-start;margin:6px 0 18px;padding:18px 20px;background:var(--em);color:var(--ivory);border-left:3px solid var(--gold)}
+.must svg{width:28px;height:28px;flex:none;color:var(--gold2);margin-top:2px}
+.must b{color:var(--gold2)!important}
+.must div{color:color-mix(in srgb,var(--ivory) 88%,transparent)}
+.pnote{font-size:13px!important;margin-top:4px}
+.pnote a{color:var(--em);text-underline-offset:3px}
+body.lock{overflow:hidden}
+.fade{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.fade.d2{animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.hpic img{transition:opacity 1.2s ease;transform:none}.ticker .t{animation:none}.cat img{transition:none}html{scroll-behavior:auto}}
+@media(max-width:1020px){.card{flex-basis:calc((100% - 56px)/3)}}
+.mbtn{display:none;width:44px;height:42px;border:1px solid var(--gold);background:none;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.mbtn i{display:block;width:18px;height:1px;background:var(--gold2);transition:transform .3s}
+.mbtn[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.mbtn[aria-expanded=true] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mnav{display:grid;padding:8px max(5vw,18px) 24px;border-top:1px solid color-mix(in srgb,var(--gold) 22%,transparent)}
+.mnav[hidden]{display:none}
+.mnav a{font:300 28px/1.2 "Cormorant Garamond",serif;color:var(--ivory);text-decoration:none;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--gold) 15%,transparent)}
+.mnav a:hover{color:var(--gold2)}
+@media(max-width:900px){.nav .side a.l{display:none}.mbtn{display:inline-flex}.nav .side.r{gap:10px}}
+@media(min-width:901px){.mnav{display:none!important}}
+@media(max-width:760px){.hero,.gift,.story{grid-template-columns:minmax(0,1fr)}.hpic{order:-1;height:72svh;min-height:420px}.hpic::before{background:linear-gradient(180deg,rgba(4,32,15,.65),transparent 25%,transparent 70%,var(--em))}.htext{padding:8px max(5vw,18px) 64px}.hbar{bottom:56px}.steps{grid-template-columns:minmax(0,1fr);gap:44px}.card{flex-basis:calc((100% - 16px)/2)}.grid{gap:40px 16px}.cats{grid-template-columns:minmax(0,1fr)}.cat img{aspect-ratio:16/10}.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}.ticker span{font-size:20px}}
+@media(max-width:420px){.nav .btn span{display:none}.nav .btn{padding:0 14px}.acts .btn{flex:1 1 100%}.card h3{font-size:21px}.card .buy{font-size:11px;letter-spacing:.14em;gap:8px}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="mark" href="#top"><img src="logo-gold.png" alt="KADIJ"></a>
+    <div class="side r">
+      <a class="l" href="#collection">Collection</a>
+      <a class="l" href="#story">About</a>
+      <a class="l" href="#gifting">Gifting</a>
+      <a class="l" href="#order">How to order</a>
+      <a class="btn ghost" data-wa="Hello KADIJ, I'd like to place an order." href="#contact" aria-label="Order on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>Order</span></a>
+      <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i></button>
+    </div>
+  </nav>
+  <div class="mnav" id="mnav" hidden>
+    <a href="#collection">Collection</a>
+    <a href="#story">About</a>
+    <a href="#gifting">Gifting</a>
+    <a href="#order">How to order</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8Z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></symbol>
+</svg>
+
+<main id="top">
+  <section class="hero">
+    <div class="htext fade">
+      <p class="over">Elegance in every gesture</p>
+      <h1>Something everyone <em>deserves.</em></h1>
+      <p class="lede">Curated jewellery, fashion and luxury. Fine chains, soft-glow stones, gold bangles and quietly glamorous watches, chosen one piece at a time.</p>
+      <div class="acts">
+        <a class="btn solid" href="#collection">Discover the collection</a>
+        <a class="btn ghost" data-wa="Hello KADIJ, I'd like to place an order." href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
+      </div>
+    </div>
+    <figure class="hpic" id="hpic">
+      <img class="on" src="img/2696.webp" alt="Gold pendant necklaces in aqua, olive, white and blush displayed on emerald and sand steps">
+      <img src="img/h2722.webp" alt="Square gold watch with heart-link bracelet on an emerald velvet cushion" loading="lazy">
+      <img src="img/h2713.webp" alt="Layered gold pendant necklaces on travertine and mustard silk" loading="lazy">
+      <img src="img/h2754.webp" alt="Gold nail bangle with crystal-set ends on emerald" loading="lazy">
+      <img src="img/h2689.webp" alt="Gold chain with a milk-white oval pendant on ivory pleats" loading="lazy">
+      <div class="hbar" id="hbar" role="group" aria-label="Choose photo"></div>
+    </figure>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="t" id="tick"></div>
+  </div>
+
+  <section class="band center">
+    <div class="orn"><span></span><svg viewBox="0 0 10 10" fill="currentColor"><path d="M5 0 10 5 5 10 0 5Z"/></svg><span></span></div>
+    <p class="over">Shop by category</p>
+    <h2 style="margin-top:16px">Find your piece</h2>
+    <div class="wrap cats" style="width:100%">
+      <button class="cat" data-go="Necklaces"><img src="img/2713.webp" alt="Layered gold pendant necklaces on travertine"><span><b>Necklaces</b><small>Explore</small></span></button>
+      <button class="cat" data-go="Watches"><img src="img/2733.webp" alt="Gold watch with champagne dial on a wrist"><span><b>Watches</b><small>Explore</small></span></button>
+      <button class="cat" data-go="Bracelets"><img src="img/2737.webp" alt="Gold crystal cuffs on emerald velvet"><span><b>Bracelets</b><small>Explore</small></span></button>
+    </div>
+  </section>
+
+  <section class="band" id="story" style="padding-top:0">
+    <div class="wrap story">
+      <div class="duo">
+        <img class="a" src="img/2689.webp" alt="Gold chain with a milk-white oval pendant on ivory pleats" loading="lazy">
+        <img class="b" src="img/2756.webp" alt="Gold watch and bangle stacked on a wrist" loading="lazy">
+      </div>
+      <div>
+        <p class="over">About KADIJ</p>
+        <h2>Chosen slowly, <em>worn every day.</em></h2>
+        <p class="lede">We don't fill shelves. Every KADIJ piece is picked for how it feels to wear: a stone with a soft inner glow, a chain fine enough to layer, a watch that catches the light at your wrist.</p>
+        <p class="lede">Small luxuries, made to be lived in. For you, or someone you love.</p>
+        <a class="tlink" href="#collection">View the collection <svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h21M17 1l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="collection">
+    <div class="wrap">
+      <div class="center">
+        <div class="orn"><span></span><svg viewBox="0 0 10 10" fill="currentColor"><path d="M5 0 10 5 5 10 0 5Z"/></svg><span></span></div>
+        <p class="over">The collection</p>
+        <h2 style="margin-top:16px">Pieces to <em>keep</em></h2>
+      </div>
+      <div class="tabs" role="group" aria-label="Filter by category" id="filters"></div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Swipe or use the arrows to see every photo. Piece names are working titles; prices are shared on request.</p>
+    </div>
+  </section>
+
+  <section class="band dark" id="gifting">
+    <div class="wrap gift">
+      <figure class="frame">
+        <img src="img/2722.webp" alt="Square gold watch with heart-link bracelet resting on an emerald velvet cushion" loading="lazy">
+      </figure>
+      <div>
+        <p class="over">The art of gifting</p>
+        <h2>For you, or someone <em>you love.</em></h2>
+        <p class="lede">A KADIJ piece is a small luxury that says a great deal. Tell us who it's for, and we'll help you choose.</p>
+        <ul>
+          <li><b>Not sure what to pick?</b><span>Share the occasion and their style, and we'll suggest a few pieces.</span></li>
+          <li><b>Building a stack?</b><span>Pair a watch with a bangle, or a pendant with its matching stone.</span></li>
+          <li><b>Sending it to them directly?</b><span>Just let us know when you order.</span></li>
+          <li><b>Want something custom?</b><span>Custom gifting options are available. Ask us what's possible.</span></li>
+        </ul>
+        <div class="acts"><a class="btn solid" data-wa="Hello KADIJ, I'm looking for a gift." href="#contact">Ask for gift ideas</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="order">
+    <div class="wrap center">
+      <div class="orn"><span></span><svg viewBox="0 0 10 10" fill="currentColor"><path d="M5 0 10 5 5 10 0 5Z"/></svg><span></span></div>
+      <p class="over">A personal service</p>
+      <h2 style="margin-top:16px">How to order</h2>
+      <div class="steps">
+        <div class="step"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M6.5 4h11L21 9l-9 11L3 9l3.5-5Z"/><path d="M3 9h18M9 4l-1.5 5L12 20l4.5-11L15 4M7.5 9 12 4l4.5 5"/></svg></span><h3>Choose your piece</h3><p>Browse the collection here or on our Instagram and save the ones you love.</p></div>
+        <div class="step"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4Z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><h3>Message us</h3><p>Tap "Order this piece" and choose WhatsApp or Instagram to message us.</p></div>
+        <div class="step"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7C10.5 3.5 7 3.5 7 5.5S10 7 12 7Zm0 0c1.5-3.5 5-3.5 5-1.5S14 7 12 7Z"/></svg></span><h3>We take it from there</h3><p>We confirm availability, price and delivery details with you personally. When your parcel arrives, record an opening video.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark contact" id="contact">
+    <div class="wrap center">
+      <p class="over">Elegance in every gesture</p>
+      <img class="biglogo" src="logo-gold.png" alt="KADIJ">
+      <p class="lede">Curated jewellery, fashion &amp; luxury. Order on WhatsApp or Instagram, whichever you prefer.</p>
+      <div class="acts">
+        <a class="btn solid" data-wa="Hello KADIJ, I'd like to place an order." href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
+        <a class="btn ghost" data-ig href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Order on Instagram</a>
+      </div>
+      <a class="follow" href="https://www.instagram.com/kadij.in/">Follow @kadij.in</a>
+      <a class="waline" id="wa-line" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp: +91 90742 05914</span></a>
+    </div>
+  </section>
+</main>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pname">
+    <button class="x" id="px" aria-label="Close">&times;</button>
+    <img id="pimg" alt="">
+    <div class="pbody">
+      <span class="k" id="pcat"></span>
+      <h3 id="pname"></h3>
+      <p>Choose how you'd like to order. We'll reply personally to confirm price, availability and delivery.</p>
+      <a class="btn solid" id="pwa" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
+      <a class="btn line" id="pig" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Order on Instagram</a>
+      <p class="pnote">Payment by UPI. Shipping charges extra. Please record an opening video when your parcel arrives; it is required for damage claims within 24 hours. By ordering you agree to our <a href="#terms">Terms &amp; Conditions</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="tc" id="terms" role="dialog" aria-modal="true" aria-labelledby="tc-h" aria-hidden="true">
+  <div class="tcbar"><img src="logo-gold.png" alt="KADIJ"><button class="tcx" id="tcx">Close <span aria-hidden="true">&times;</span></button></div>
+  <article class="tcbody">
+    <p class="over">Last updated December 2026</p>
+    <h2 id="tc-h">Terms &amp; Conditions</h2>
+    <p class="tclede">These terms apply to every order placed with KADIJ through this website, WhatsApp or Instagram. By placing an order, you agree to them.</p>
+    <p class="tclede" style="margin-top:14px"><b>Important:</b> always record an opening video when you unbox your parcel. Share it within 24 hours of delivery for any damage claim. <a href="#t-returns" class="jump">Read more</a></p>
+    <nav class="tcnav" aria-label="Sections">
+      <a href="#t-order">Orders</a><a href="#t-gift">Gifting &amp; custom</a><a href="#t-pay">Payment</a><a href="#t-ship">Shipping</a><a href="#t-cancel">Cancellations</a><a href="#t-returns">Returns</a><a href="#t-care">Care</a><a href="#t-privacy">Privacy</a><a href="#t-contact">Contact</a>
+    </nav>
+
+    <h3>Quality</h3>
+    <p>Every KADIJ piece is curated for quality. Please handle it with care and keep it away from moisture. Every piece is photographed carefully, but colours and finishes may look slightly different on your screen or in natural light. Small variations in stones, chains and finishes are part of each piece and are not defects.</p>
+
+    <h3>Prices</h3>
+    <p>Prices are in Indian Rupees (₹) and are shared on request on WhatsApp or Instagram. Prices may change without notice, but the price we confirm to you for your order is the price you pay.</p>
+
+    <h3 id="t-order">Orders</h3>
+    <ul>
+      <li>To order, DM us on Instagram (@kadij.in) or message us on WhatsApp (+91 90742 05914).</li>
+      <li>We confirm availability, the price and the shipping charge before you pay.</li>
+      <li><b>Payment confirms your order.</b> Your order is confirmed only once full payment has been received.</li>
+      <li>We may decline or cancel an order, for example if a piece is no longer available. If you have already paid, you will receive a full refund.</li>
+    </ul>
+
+    <h3 id="t-gift">Gifting &amp; custom orders</h3>
+    <ul>
+      <li>Gifting is available for anyone. We can send your piece directly to the person you're gifting it to.</li>
+      <li>Custom options are available for gifts. Message us with what you have in mind and we'll confirm what's possible, the price and the timeline.</li>
+      <li><b>Custom items are final sale and non-returnable.</b></li>
+    </ul>
+
+    <h3 id="t-pay">Payment</h3>
+    <ul>
+      <li>We accept payment by <b>UPI only</b> (Google Pay, PhonePe, Paytm and other UPI apps).</li>
+      <li>Full payment is required in advance. We do not offer cash on delivery.</li>
+      <li>Please share the payment screenshot or UPI transaction ID on WhatsApp so we can match it to your order.</li>
+    </ul>
+
+    <h3 id="t-ship">Shipping &amp; delivery</h3>
+    <ul>
+      <li>We deliver <b>across India</b>.</li>
+      <li>Ready-to-ship pieces are delivered in <b>2–8 days</b> after payment is confirmed.</li>
+      <li>Custom orders take an <b>extra 2–5 days</b>.</li>
+      <li><b>Shipping charges are extra</b>. The exact amount is shared with you before payment.</li>
+      <li>Tracking details are shared on WhatsApp once your order is dispatched.</li>
+      <li>Delays caused by the courier, weather, public holidays or other events outside our control are not in our hands, but we'll help you follow up.</li>
+      <li>Please make sure your name, full address, PIN code and phone number are correct. We are not responsible for parcels delayed or lost because of incorrect details.</li>
+    </ul>
+
+    <h3 id="t-cancel">Cancellations</h3>
+    <p>To cancel an order, message us on WhatsApp as soon as possible. Orders that have already been dispatched cannot be cancelled.</p>
+
+    <h3 id="t-returns">Returns &amp; exchanges</h3>
+    <div class="must"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="1.5"/><path d="m16 10 5-3v10l-5-3"/><circle cx="7" cy="9.5" r="1" fill="currentColor"/></svg><div><b>Opening video is a must.</b> Please record a complete, uncut video while opening your parcel, starting from the sealed package. If there is any damage, share this opening video with us on WhatsApp <b>within 24 hours of delivery</b>. Without it, damage claims cannot be accepted.</div></div>
+    <p><b>We do not accept returns or exchanges</b>, except when a piece arrives damaged or you receive the wrong item.</p>
+    <ul>
+      <li>Report the problem and share your unboxing video on WhatsApp <b>within 24 hours of delivery</b>.</li>
+      <li>Send a <b>complete, uncut unboxing video</b>, starting from the sealed parcel, along with clear photos of the issue. Claims without an unboxing video cannot be accepted.</li>
+      <li>Once verified, we will send a replacement. If a replacement isn't available, we will refund the amount paid for that piece.</li>
+      <li>Custom items are final sale and cannot be returned or exchanged.</li>
+      <li>Not covered: change of mind, wrong size or style chosen, normal wear, and damage from misuse or contact with water, perfume or chemicals.</li>
+    </ul>
+
+    <h3 id="t-care">Caring for your jewellery</h3>
+    <ul>
+      <li>Handle with care and keep pieces away from moisture, water, perfume, lotions and sanitiser.</li>
+      <li>Take them off before bathing, swimming, workouts and sleep.</li>
+      <li>Store each piece separately in a dry pouch or box, and wipe gently with a soft cloth after wearing.</li>
+    </ul>
+
+    <h3 id="t-privacy">Privacy</h3>
+    <p>We use your name, phone number and address only to process and deliver your order. We share them only with our courier partner for delivery, and never sell them.</p>
+
+    <h3>Photos &amp; brand</h3>
+    <p>All photographs, the KADIJ name and logo on this website and our Instagram belong to KADIJ and may not be copied or used without our permission.</p>
+
+    <h3>Liability</h3>
+    <p>Our responsibility for any order is limited to the amount you paid for it.</p>
+
+    <h3>Changes to these terms</h3>
+    <p>We may update these terms from time to time. The version on this page when you place your order applies to that order. These terms are governed by the laws of India.</p>
+
+    <h3 id="t-contact">Contact</h3>
+    <p>Questions about an order or these terms? Message us on <a class="wanum" href="#contact">WhatsApp: +91 90742 05914</a> or on <a href="https://www.instagram.com/kadij.in/">Instagram: @kadij.in</a>.</p>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><img src="logo-gold.png" alt="KADIJ"><p>Something everyone deserves.<br>Curated jewellery, fashion &amp; luxury.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#collection">Collection</a></li><li><a href="#story">About</a></li><li><a href="#gifting">Gifting</a></li><li><a href="#order">How to order</a></li><li><a href="#terms">Terms &amp; Conditions</a></li></ul></div>
+      <div><h4>Order &amp; contact</h4><ul>
+        <li><a data-wa="Hello KADIJ, I'd like to place an order." href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp: +91 90742 05914</a></li>
+        <li><a data-ig href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Order on Instagram</a></li>
+        <li><a href="https://www.instagram.com/kadij.in/">Follow @kadij.in</a></li>
+      </ul></div>
+    </div>
+    <div class="fbase"><span>© <span id="yr"></span> KADIJ. All rights reserved.</span><span><a href="#terms">Terms &amp; Conditions</a></span></div>
+  </div>
+</footer>
+
+<script>
+{
+  // Put KADIJ's WhatsApp number here with country code and no spaces, e.g. '919876543210'.
+  const WA = '919074205914';
+  const IG_DM = 'https://ig.me/m/kadij.in';
+
+  const items = [
+    {c:'Necklaces', name:'Aqua Oval Pendant', imgs:['2686','2684','2685','2687'], alt:'Gold necklace with an aqua oval stone'},
+    {c:'Necklaces', name:'Milk-White Oval Pendant', imgs:['2691','2689','2690','2688'], alt:'Gold necklace with a milk-white oval stone'},
+    {c:'Necklaces', name:'Olive Oval Pendant', imgs:['2694','2692','2693','2695'], alt:'Gold necklace with an olive green oval stone'},
+    {c:'Necklaces', name:'Ruby-Red Drop Pendant', imgs:['2717','2714','2715','2716','2718'], alt:'Gold snake chain with a ruby-red round stone'},
+    {c:'Necklaces', name:'Blush Pink Pendant', imgs:['2763'], alt:'Gold beaded chain with a blush pink stone'},
+    {c:'Watches', name:'Heart-Link Crystal Watch', imgs:['2719','2726','2722','2725','2721','2720','2723','2724','2727','2728'], alt:'Square gold watch with crystal bezel and heart-shaped links'},
+    {c:'Watches', name:'Pearl-Dial Link Watch', imgs:['2736','2734'], alt:'Gold link-chain watch with a white dial'},
+    {c:'Watches', name:'Champagne Link Watch', imgs:['2732','2733'], alt:'Gold link-chain watch with a champagne dial'},
+    {c:'Bracelets', name:'Crystal Wrap Cuff', imgs:['2746','2739','2737'], alt:'Gold double-wrap cuff with crystal detail'},
+    {c:'Bracelets', name:'Classic Nail Bangle', imgs:['2754','2753','2741'], alt:'Gold nail bangle with crystal-set ends'}
+  ];
+  const cats = ['All', 'Necklaces', 'Watches', 'Bracelets'];
+
+  // WhatsApp opens a chat with the message typed in; until a number is set it falls back to Instagram DM.
+  const waLink = msg => WA ? 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) : IG_DM;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const grid = document.getElementById('grid');
+  const filters = document.getElementById('filters');
+  let cur = 'All';
+
+  const dia = '<svg viewBox="0 0 10 10" fill="currentColor"><path d="M5 0 10 5 5 10 0 5Z"/></svg>';
+  const words = ['Elegance in every gesture', 'Curated jewellery', 'Fine chains & soft-glow stones', 'Gold watches & bangles', 'For you, or someone you love', 'Order on WhatsApp or Instagram'];
+  const run = words.map(w => '<span>' + w + dia + '</span>').join('');
+  document.getElementById('tick').innerHTML = run + run;
+
+  const render = () => {
+    filters.innerHTML = cats.map(c => '<button class="tab" data-c="' + c + '" aria-pressed="' + (c === cur) + '">' + (c === 'All' ? 'All pieces' : c) + '</button>').join('');
+    const chev = d => '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="' + d + '"/></svg>';
+    grid.innerHTML = items.filter(p => cur === 'All' || p.c === cur).map(p => {
+      const n = p.imgs.length;
+      return '<article class="card"><div class="slider">' +
+        '<div class="track" tabindex="0" aria-label="' + esc(p.name) + ' photos">' +
+        p.imgs.map((id, i) => '<img src="img/' + id + '.webp" alt="' + esc(p.alt) + (n > 1 ? ', photo ' + (i + 1) + ' of ' + n : '') + '" loading="lazy" draggable="false">').join('') +
+        '</div>' +
+        (n > 1 ? '<button class="arw p" aria-label="Previous photo" disabled>' + chev('M10 3 5 8l5 5') + '</button>' +
+          '<button class="arw n" aria-label="Next photo">' + chev('M6 3l5 5-5 5') + '</button>' +
+          '<span class="cnt">1 / ' + n + '</span>' +
+          '<div class="dots">' + p.imgs.map((_, i) => '<i' + (i ? '' : ' class="on"') + '></i>').join('') + '</div>' : '') +
+        '</div><span class="k">' + esc(p.c) + '</span><h3>' + esc(p.name) + '</h3>' +
+        '<button class="buy" data-n="' + esc(p.name) + '">Order this piece<svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h21M17 1l4 4-4 4"/></svg></button></article>';
+    }).join('');
+    for (const sl of grid.querySelectorAll('.slider')) {
+      const tr = sl.querySelector('.track'), n = tr.children.length;
+      if (n < 2) continue;
+      const dots = sl.querySelectorAll('.dots i'), cnt = sl.querySelector('.cnt'), pv = sl.querySelector('.arw.p'), nx = sl.querySelector('.arw.n');
+      const idx = () => Math.round(tr.scrollLeft / tr.clientWidth);
+      const go = i => tr.scrollTo({left: Math.max(0, Math.min(n - 1, i)) * tr.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      const upd = () => { const i = idx(); dots.forEach((d, k) => d.classList.toggle('on', k === i)); cnt.textContent = (i + 1) + ' / ' + n; pv.disabled = i === 0; nx.disabled = i === n - 1; };
+      tr.addEventListener('scroll', () => requestAnimationFrame(upd), {passive: true});
+      pv.addEventListener('click', () => go(idx() - 1));
+      nx.addEventListener('click', () => go(idx() + 1));
+      tr.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } });
+    }
+  };
+  filters.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { cur = b.dataset.c; render(); } });
+  for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => {
+    cur = b.dataset.go; render(); document.getElementById('collection').scrollIntoView();
+  });
+  render();
+
+
+  // hero slideshow: crossfade with slow zoom, gold progress bars
+  {
+    const pics = [...document.querySelectorAll('#hpic img')], bar = document.getElementById('hbar');
+    const DUR = 6000; let cur = 0, t;
+    bar.style.setProperty('--dur', DUR + 'ms');
+    bar.innerHTML = pics.map((_, i) => '<button aria-label="Photo ' + (i + 1) + '"><i></i></button>').join('');
+    const btns = [...bar.children];
+    const show = i => {
+      pics[cur].classList.remove('on'); cur = (i + pics.length) % pics.length; pics[cur].classList.add('on');
+      btns.forEach((b, k) => { b.classList.remove('on', 'done'); if (k < cur) b.classList.add('done'); });
+      void bar.offsetWidth; btns[cur].classList.add('on');
+      clearTimeout(t); t = setTimeout(() => show(cur + 1), DUR);
+      const nx = pics[(cur + 1) % pics.length]; if (nx.loading === 'lazy') nx.loading = 'eager';
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(t); else show(cur); });
+    show(0);
+  }
+
+
+  // while a panel or the terms page is open: stop page scroll and keep keyboard focus inside it
+  const lockPage = on => {
+    document.body.classList.toggle('lock', on);
+    for (const el of document.querySelectorAll('body > header, body > main, body > footer')) el.inert = on;
+  };
+
+  // phone and tablet menu
+  {
+    const mb = document.getElementById('mbtn'), mn = document.getElementById('mnav'), hdr = document.getElementById('hd');
+    const set = on => { mb.setAttribute('aria-expanded', String(on)); mb.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); mn.hidden = !on; hdr.classList.toggle('menu', on); };
+    mb.addEventListener('click', () => set(mn.hidden));
+    for (const a of mn.querySelectorAll('a')) a.addEventListener('click', () => set(false));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) { set(false); mb.focus(); } });
+    addEventListener('resize', () => { if (innerWidth > 900 && !mn.hidden) set(false); });
+  }
+  // order panel
+  {
+    const ov = document.getElementById('ov'), pimg = document.getElementById('pimg'), pwa = document.getElementById('pwa'), pig = document.getElementById('pig');
+    let last = null;
+    const open = name => {
+      const p = items.find(x => x.name === name); if (!p) return;
+      last = document.activeElement;
+      pimg.src = 'img/' + p.imgs[0] + '.webp'; pimg.alt = p.alt;
+      document.getElementById('pcat').textContent = p.c;
+      document.getElementById('pname').textContent = p.name;
+      pwa.href = waLink('Hello KADIJ, I\'d like to order the ' + p.name + '.');
+      pig.href = IG_DM;
+      ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); lockPage(true);
+      document.getElementById('px').focus();
+    };
+    const close = () => { ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); lockPage(false); if (last) last.focus(); };
+    grid.addEventListener('click', e => { const b = e.target.closest('.buy'); if (b) open(b.dataset.n); });
+    document.getElementById('px').addEventListener('click', close);
+    ov.addEventListener('click', e => { if (e.target === ov) close(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && ov.classList.contains('open')) close(); });
+  }
+
+  // terms page, opened from #terms links
+  {
+    const tc = document.getElementById('terms'), closeBtn = document.getElementById('tcx');
+    const sync = () => {
+      const on = location.hash === '#terms';
+      tc.classList.toggle('open', on); tc.setAttribute('aria-hidden', String(!on));
+      lockPage(on);
+      if (on) { tc.scrollTop = 0; const ov = document.getElementById('ov'); ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); closeBtn.focus(); }
+    };
+    for (const a of document.querySelectorAll('a[href="#terms"]')) a.addEventListener('click', e => { e.preventDefault(); location.hash = 'terms'; sync(); });
+    for (const a of tc.querySelectorAll('.tcnav a, a.jump')) a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({behavior: 'smooth'}); });
+    const close = () => { history.replaceState(null, '', location.pathname + location.search); sync(); };
+    closeBtn.addEventListener('click', close);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && tc.classList.contains('open')) close(); });
+    addEventListener('hashchange', sync);
+    sync();
+  }
+  const hd = document.getElementById('hd');
+  const onScroll = () => hd.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+
+  for (const a of document.querySelectorAll('[data-wa]')) a.href = waLink(a.dataset.wa);
+  for (const a of document.querySelectorAll('[data-ig]')) a.href = IG_DM;
+  for (const a of document.querySelectorAll('.waline,.wanum')) a.href = 'https://wa.me/' + WA;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
